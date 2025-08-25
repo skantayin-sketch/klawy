@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bizim Mağaza</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #222;
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+
+    nav li {
+      margin-left: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .hero {
+      background: #0077cc;
+      color: white;
+      padding: 60px 30px;
+      text-align: center;
+    }
+
+    .filters {
+      padding: 20px 30px;
+      background: #eee;
+    }
+
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 30px;
+      justify-content: center;
+    }
+
+    .product {
+      background: white;
+      padding: 15px;
+      width: 220px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .product h3 {
+      margin: 10px 0 5px;
+    }
+
+    .product p {
+      font-weight: bold;
+    }
+
+    .product button {
+      background: #0077cc;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+      width: 100%;
+      border-radius: 5px;
+    }
+
+    .cart {
+      background: #fff;
+      position: fixed;
+      top: 70px;
+      right: 20px;
+      width: 300px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      display: none;
+      z-index: 999;
+    }
+
+    .cart h2 {
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      background: #222;
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🛍️ Bizim Mağaza</div>
+    <nav>
+      <ul>
+        <li><a href="#">Anasayfa</a></li>
+        <li><a href="#">Ürünler</a></li>
+        <li><a href="#">İletişim</a></li>
+        <li><a href="#" id="cart-btn">🛒 Sepet (<span id="cart-count">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Kaliteli Ürünler, Uygun Fiyatlar</h1>
+      <p>En çok satan ürünleri kaçırmayın!</p>
+    </section>
+
+    <section class="filters">
+      <label for="category">Kategori:</label>
+      <select id="category" onchange="filterProducts()">
+        <option value="all">Tümü</option>
+        <option value="elektronik">Elektronik</option>
+        <option value="giyim">Giyim</option>
+        <option value="aksesuar">Aksesuar</option>
+      </select>
+    </section>
+
+    <section class="products" id="product-list">
+      <!-- Ürünler JS ile yüklenecek -->
+    </section>
+  </main>
+
+  <div class="cart" id="cart">
+    <h2>Sepet</h2>
+    <ul id="cart-items"></ul>
+    <p id="total">Toplam: ₺0</p>
+    <button onclick="clearCart()">Sepeti Temizle</button>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Bizim Mağaza. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: "Kulaklık", price: 199.90, category: "elektronik", image: "https://via.placeholder.com/200" },
+      { id: 2, name: "Tişört", price: 99.90, category: "giyim", image: "https://via.placeholder.com/200" },
+      { id: 3, name: "Saat", price: 149.90, category: "aksesuar", image: "https://via.placeholder.com/200" },
+      { id: 4, name: "Bluetooth Hoparlör", price: 299.90, category: "elektronik", image: "https://via.placeholder.com/200" },
+      { id: 5, name: "Şapka", price: 49.90, category: "aksesuar", image: "https://via.placeholder.com/200" },
+    ];
+
+    let cart = [];
+
+    function renderProducts(productList) {
+      const container = document.getElementById('product-list');
+      container.innerHTML = "";
+
+      productList.forEach(product => {
+        const html = `
+          <div class="product">
+            <img src="${product.image}" alt="${product.name}">
+            <h3>${product.name}</h3>
+            <p>₺${product.price}</p>
+            <button onclick="addToCart(${product.id})">Sepete Ekle</button>
+          </div>
+        `;
+        container.innerHTML += html;
+      });
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartList = document.getElementById('cart-items');
+      const totalText = document.getElementById('total');
+      const cartCount = document.getElementById('cart-count');
+
+      cartList.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        const li = document.createElement('li');
+        li.textContent = `${item.name} - ₺${item.price}`;
+        cartList.appendChild(li);
+      });
+
+      cartCount.textContent = cart.length;
+      totalText.textContent = `Toplam: ₺${total.toFixed(2)}`;
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCart();
+    }
+
+    function filterProducts() {
+      const selected = document.getElementById('category').value;
+      if (selected === "all") {
+        renderProducts(products);
+      } else {
+        const filtered = products.filter(p => p.category === selected);
+        renderProducts(filtered);
+      }
+    }
+
+    document.getElementById('cart-btn').addEventListener('click', () => {
+      const cartEl = document.getElementById('cart');
+      cartEl.style.display = cartEl.style.display === "block" ? "none" : "block";
+    });
+
+    // İlk yükleme
+    renderProducts(products);
+  </script>
+</body>
+</html>

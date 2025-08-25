@@ -1,252 +1,705 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bizim Mağaza</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: #f4f4f4;
-      color: #333;
-    }
-
-    header {
-      background-color: #222;
-      color: white;
-      padding: 20px 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 22px;
-      font-weight: bold;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-    }
-
-    nav li {
-      margin-left: 20px;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 16px;
-    }
-
-    .hero {
-      background: #0077cc;
-      color: white;
-      padding: 60px 30px;
-      text-align: center;
-    }
-
-    .filters {
-      padding: 20px 30px;
-      background: #eee;
-    }
-
-    .products {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 30px;
-      padding: 30px;
-      justify-content: center;
-    }
-
-    .product {
-      background: white;
-      padding: 15px;
-      width: 220px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      text-align: center;
-    }
-
-    .product img {
-      width: 100%;
-      border-radius: 8px;
-    }
-
-    .product h3 {
-      margin: 10px 0 5px;
-    }
-
-    .product p {
-      font-weight: bold;
-    }
-
-    .product button {
-      background: #0077cc;
-      color: white;
-      border: none;
-      padding: 10px;
-      margin-top: 10px;
-      cursor: pointer;
-      width: 100%;
-      border-radius: 5px;
-    }
-
-    .cart {
-      background: #fff;
-      position: fixed;
-      top: 70px;
-      right: 20px;
-      width: 300px;
-      max-height: 80vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-      display: none;
-      z-index: 999;
-    }
-
-    .cart h2 {
-      margin-bottom: 10px;
-    }
-
-    footer {
-      text-align: center;
-      background: #222;
-      color: white;
-      padding: 20px;
-      margin-top: 40px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern E-Ticaret Mağazası</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3a86ff;
+            --secondary-color: #ff006e;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --success-color: #4cc9f0;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Navbar Stili */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .cart-icon {
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            z-index: 1;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--dark-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Kategoriler */
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .category-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .category-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+        
+        /* Ürünler */
+        .product-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .product-action {
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 5px;
+            cursor: pointer;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover .product-action {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .product-price {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+        
+        /* Kampanyalar */
+        .promo-section {
+            background: linear-gradient(to right, #3a86ff, #4cc9f0);
+            padding: 80px 0;
+            color: white;
+        }
+        
+        .promo-content {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-title {
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        /* Animasyonlar */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .animated {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
 </head>
 <body>
-
-  <header>
-    <div class="logo">🛍️ Bizim Mağaza</div>
-    <nav>
-      <ul>
-        <li><a href="#">Anasayfa</a></li>
-        <li><a href="#">Ürünler</a></li>
-        <li><a href="#">İletişim</a></li>
-        <li><a href="#" id="cart-btn">🛒 Sepet (<span id="cart-count">0</span>)</a></li>
-      </ul>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">E-Ticaret</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Kategoriler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ürünler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Kampanyalar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">İletişim</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-outline-primary" href="#">Giriş Yap</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-primary" href="#">Kayıt Ol</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <a class="nav-link cart-icon" href="#">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">3</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </nav>
-  </header>
 
-  <main>
+    <!-- Hero Section -->
     <section class="hero">
-      <h1>Kaliteli Ürünler, Uygun Fiyatlar</h1>
-      <p>En çok satan ürünleri kaçırmayın!</p>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Modaya Uygun Ürünlerle Stilinizi Yansıtın</h1>
+                <p>En yeni koleksiyonlardan özel indirimlere kadar her şey burada. Hemen keşfedin!</p>
+                <a href="#" class="btn btn-primary">Alışverişe Başla <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
     </section>
 
-    <section class="filters">
-      <label for="category">Kategori:</label>
-      <select id="category" onchange="filterProducts()">
-        <option value="all">Tümü</option>
-        <option value="elektronik">Elektronik</option>
-        <option value="giyim">Giyim</option>
-        <option value="aksesuar">Aksesuar</option>
-      </select>
+    <!-- Kategoriler -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Popüler Kategoriler</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="category-card animated">
+                        <div class="category-img">
+                            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Giyim">
+                        </div>
+                        <div class="p-4">
+                            <h4>Giyim</h4>
+                            <p>150+ Ürün</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card animated">
+                        <div class="category-img">
+                            <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Ayakkabı">
+                        </div>
+                        <div class="p-4">
+                            <h4>Ayakkabı</h4>
+                            <p>80+ Ürün</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card animated">
+                        <div class="category-img">
+                            <img src="https://images.unsplash.com/photo-1491637639811-60e2756cc1c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Aksesuar">
+                        </div>
+                        <div class="p-4">
+                            <h4>Aksesuarlar</h4>
+                            <p>120+ Ürün</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="products" id="product-list">
-      <!-- Ürünler JS ile yüklenecek -->
+    <!-- Ürünler -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Öne Çıkan Ürünler</h2>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="product-card animated">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1588099768531-a72d4a198538?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Ürün 1">
+                            <div class="product-overlay">
+                                <div class="product-action">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="product-action">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="product-action">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h5 class="product-title">Deri Ceket</h5>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">₺1.299</span>
+                                <div class="ratings">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="product-card animated">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Ürün 2">
+                            <div class="product-overlay">
+                                <div class="product-action">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="product-action">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="product-action">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h5 class="product-title">Spor Ayakkabı</h5>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">₺899</span>
+                                <div class="ratings">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="product-card animated">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Ürün 3">
+                            <div class="product-overlay">
+                                <div class="product-action">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="product-action">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="product-action">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h5 class="product-title">Güneş Gözlüğü</h5>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">₺499</span>
+                                <div class="ratings">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="product-card animated">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Ürün 4">
+                            <div class="product-overlay">
+                                <div class="product-action">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="product-action">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="product-action">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h5 class="product-title">Deri Çanta</h5>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">₺799</span>
+                                <div class="ratings">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
-  </main>
 
-  <div class="cart" id="cart">
-    <h2>Sepet</h2>
-    <ul id="cart-items"></ul>
-    <p id="total">Toplam: ₺0</p>
-    <button onclick="clearCart()">Sepeti Temizle</button>
-  </div>
+    <!-- Kampanya -->
+    <section class="promo-section">
+        <div class="container text-center">
+            <div class="promo-content">
+                <h2 class="mb-4">Yaz İndirimleri Başladı!</h2>
+                <p class="mb-4">Tüm yaz koleksiyonunda %50'ye varan indirimler</p>
+                <a href="#" class="btn btn-light">Hemen Alışveriş Yap</a>
+            </div>
+        </div>
+    </section>
 
-  <footer>
-    <p>&copy; 2025 Bizim Mağaza. Tüm hakları saklıdır.</p>
-  </footer>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 class="footer-title">E-Ticaret</h4>
+                    <p>Modayı sevenler için en iyi ürünleri sunuyoruz. Kalite ve uygun fiyat garantisi.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h4 class="footer-title">Hızlı Erişim</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Ana Sayfa</a></li>
+                        <li><a href="#">Hakkımızda</a></li>
+                        <li><a href="#">Ürünler</a></li>
+                        <li><a href="#">İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h4 class="footer-title">Müşteri Hizmetleri</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Sıkça Sorulan Sorular</a></li>
+                        <li><a href="#">İade ve Değişim</a></li>
+                        <li><a href="#">Kargo ve Teslimat</a></li>
+                        <li><a href="#">Gizlilik Politikası</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4 class="footer-title">Bülten</h4>
+                    <p>Yeni ürünler ve kampanyalardan haberdar olmak için bültenimize abone olun.</p>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="E-posta adresiniz">
+                            <button class="btn btn-primary" type="submit">Abone Ol</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4">
+            <div class="text-center">
+                <p>&copy; 2023 E-Ticaret. Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
 
-  <script>
-    const products = [
-      { id: 1, name: "Kulaklık", price: 199.90, category: "elektronik", image: "https://via.placeholder.com/200" },
-      { id: 2, name: "Tişört", price: 99.90, category: "giyim", image: "https://via.placeholder.com/200" },
-      { id: 3, name: "Saat", price: 149.90, category: "aksesuar", image: "https://via.placeholder.com/200" },
-      { id: 4, name: "Bluetooth Hoparlör", price: 299.90, category: "elektronik", image: "https://via.placeholder.com/200" },
-      { id: 5, name: "Şapka", price: 49.90, category: "aksesuar", image: "https://via.placeholder.com/200" },
-    ];
-
-    let cart = [];
-
-    function renderProducts(productList) {
-      const container = document.getElementById('product-list');
-      container.innerHTML = "";
-
-      productList.forEach(product => {
-        const html = `
-          <div class="product">
-            <img src="${product.image}" alt="${product.name}">
-            <h3>${product.name}</h3>
-            <p>₺${product.price}</p>
-            <button onclick="addToCart(${product.id})">Sepete Ekle</button>
-          </div>
-        `;
-        container.innerHTML += html;
-      });
-    }
-
-    function addToCart(id) {
-      const product = products.find(p => p.id === id);
-      cart.push(product);
-      updateCart();
-    }
-
-    function updateCart() {
-      const cartList = document.getElementById('cart-items');
-      const totalText = document.getElementById('total');
-      const cartCount = document.getElementById('cart-count');
-
-      cartList.innerHTML = "";
-      let total = 0;
-
-      cart.forEach((item, index) => {
-        total += item.price;
-        const li = document.createElement('li');
-        li.textContent = `${item.name} - ₺${item.price}`;
-        cartList.appendChild(li);
-      });
-
-      cartCount.textContent = cart.length;
-      totalText.textContent = `Toplam: ₺${total.toFixed(2)}`;
-    }
-
-    function clearCart() {
-      cart = [];
-      updateCart();
-    }
-
-    function filterProducts() {
-      const selected = document.getElementById('category').value;
-      if (selected === "all") {
-        renderProducts(products);
-      } else {
-        const filtered = products.filter(p => p.category === selected);
-        renderProducts(filtered);
-      }
-    }
-
-    document.getElementById('cart-btn').addEventListener('click', () => {
-      const cartEl = document.getElementById('cart');
-      cartEl.style.display = cartEl.style.display === "block" ? "none" : "block";
-    });
-
-    // İlk yükleme
-    renderProducts(products);
-  </script>
+    <!-- Bootstrap JS ve Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+    
+    <!-- Özel JavaScript -->
+    <script>
+        // Scroll animasyonu
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animated');
+            
+            function checkScroll() {
+                animatedElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if (elementPosition < screenPosition) {
+                        element.classList.add('animate');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', checkScroll);
+            checkScroll(); // Sayfa yüklendiğinde kontrol et
+            
+            // Sepet sayacı animasyonu
+            const cartCount = document.querySelector('.cart-count');
+            setInterval(() => {
+                cartCount.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    cartCount.style.transform = 'scale(1)';
+                }, 300);
+            }, 3000);
+        });
+    </script>
 </body>
 </html>
